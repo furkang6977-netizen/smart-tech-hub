@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tech Hub</title>
+
+<style>
+body{
+margin:0;
+font-family:system-ui;
+background:#050814;
+color:white;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 50px;
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(14px);
+z-index:999;
+animation:fadeDown .8s ease;
+}
+
+@keyframes fadeDown{
+from{transform:translateY(-20px);opacity:0}
+to{transform:translateY(0);opacity:1}
+}
+
+.logo{
+font-weight:900;
+color:#6aa9ff;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+opacity:.7;
+transition:.3s;
+font-size:14px;
+}
+
+nav a:hover{opacity:1}
+
+/* HERO */
+.hero{
+padding:180px 20px 90px;
+text-align:center;
+animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+from{transform:translateY(30px);opacity:0}
+to{transform:translateY(0);opacity:1}
+}
+
+.hero h1{
+font-size:64px;
+background:linear-gradient(90deg,#6aa9ff,#ff4df0,#00ffd5);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:650px;
+margin:20px auto;
+opacity:.75;
+font-size:18px;
+}
+
+/* SECTIONS */
+section{
+padding:100px 60px;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.title{
+text-align:center;
+font-size:34px;
+margin-bottom:40px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+max-width:1100px;
+margin:auto;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.05);
+padding:22px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,0.08);
+transition:.3s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+top:-50%;
+left:-50%;
+width:200%;
+height:200%;
+background:radial-gradient(circle,rgba(106,169,255,0.15),transparent);
+opacity:0;
+transition:.4s;
+}
+
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-10px)}
+
+.card p{
+opacity:.75;
+margin-top:10px;
+font-size:14px;
+}
+
+/* BUTTON */
+.btn{
+display:inline-block;
+margin-top:15px;
+padding:10px 16px;
+border-radius:10px;
+background:#4da3ff;
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:#2f86ff;
+}
+
+/* CHAT */
+#chatbox{
+max-width:600px;
+margin:auto;
+background:rgba(255,255,255,0.04);
+padding:20px;
+border-radius:15px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+input{
+width:70%;
+padding:10px;
+border-radius:8px;
+border:none;
+outline:none;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:8px;
+background:#4da3ff;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{transform:scale(1.05)}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:40px;
+opacity:.5;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* BADGE */
+.badge{
+display:inline-block;
+background:red;
+padding:4px 10px;
+border-radius:20px;
+font-size:12px;
+margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">Smart Tech Hub</div>
+<div>
+<a href="#news">News</a>
+<a href="#ai">AI</a>
+<a href="#deals">Deals</a>
+<a href="#chat">Chat</a>
+<a href="#newsletter">Newsletter</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<div class="badge">🔥 TRENDING TECH</div>
+<h1>Die Zukunft der Technologie</h1>
+<p>KI, Gaming, Smartphones und Laptops – alles an einem Ort mit den neuesten Trends.</p>
+</div>
+
+<!-- NEWS -->
+<section id="news">
+<div class="title">🔥 Tech News</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>KI revolutioniert alles</h3>
+<p>AI verändert Arbeit, Schule und Alltag komplett.</p>
+<a class="btn" href="https://techcrunch.com" target="_blank">Quelle</a>
+</div>
+
+<div class="card">
+<h3>Gaming wird realistischer</h3>
+<p>Neue GPUs bringen extreme Grafikqualität.</p>
+<a class="btn" href="https://www.nvidia.com" target="_blank">Mehr</a>
+</div>
+
+<div class="card">
+<h3>Smartphones werden AI-first</h3>
+<p>Handys werden intelligent und automatisiert.</p>
+<a class="btn" href="https://www.apple.com" target="_blank">Apple</a>
+</div>
+
+</div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+<div class="title">🤖 KI Tools</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>ChatGPT</h3>
+<p>Stärkster KI Assistant weltweit.</p>
+<a class="btn" href="https://chat.openai.com" target="_blank">Öffnen</a>
+</div>
+
+<div class="card">
+<h3>Perplexity</h3>
+<p>KI Suchmaschine für schnelle Antworten.</p>
+<a class="btn" href="https://www.perplexity.ai" target="_blank">Starten</a>
+</div>
+
+</div>
+</section>
+
+<!-- DEALS -->
+<section id="deals">
+<div class="title">💰 Tech Deals</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Gaming Laptop</h3>
+<p>High Performance für Gaming & Work.</p>
+<a class="btn" href="#">Jetzt ansehen</a>
+</div>
+
+<div class="card">
+<h3>AI Tool</h3>
+<p>Produktivität mit KI steigern.</p>
+<a class="btn" href="#">Starten</a>
+</div>
+
+<div class="card">
+<h3>Smartphone Deal</h3>
+<p>Top Geräte zum besten Preis.</p>
+<a class="btn" href="#">Ansehen</a>
+</div>
+
+</div>
+</section>
+
+<!-- CHAT -->
+<section id="chat">
+<div class="title">💬 AI Chatbot</div>
+
+<div id="chatbox">
+<input id="input" placeholder="Frag etwas (KI, Gaming, Phone...)">
+<button onclick="ask()">Senden</button>
+<p id="answer" style="margin-top:15px;opacity:.8"></p>
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+<div class="title">📩 Newsletter</div>
+
+<p style="text-align:center;opacity:.7">
+Erhalte die neuesten Tech Trends direkt per Mail
+</p>
+
+<div style="text-align:center">
+<input placeholder="Deine Email">
+<button>Abonnieren</button>
+</div>
+</section>
+
+<footer>
+© 2026 Smart Tech Hub
+</footer>
+
+<script>
+
+// CHATBOT
+function ask(){
+let q=document.getElementById("input").value.toLowerCase();
+
+let answers={
+"ki":"KI verändert die gesamte Tech-Welt.",
+"gaming":"Gaming wird durch neue Hardware extrem realistisch.",
+"iphone":"Apple integriert immer mehr AI Funktionen.",
+"laptop":"Laptops werden immer stärker und smarter."
+};
+
+document.getElementById("answer").innerText =
+answers[q] || "Ich analysiere das Thema für dich...";
+}
+
+// SCROLL ANIMATION
+const sections=document.querySelectorAll("section");
+
+function reveal(){
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top < window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+}
+
+window.addEventListener("scroll",reveal);
+reveal();
+
+</script>
+
+</body>
+</html>
